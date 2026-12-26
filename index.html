@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Olympus status</title>
+<link rel="stylesheet" href="style.css?v=5be52dcb03">
+</head>
+<body>
+<section id="gate" class="gate" aria-labelledby="gate-title" hidden>
+  <form id="gate-form" class="gate-card" autocomplete="off">
+    <h1 id="gate-title">Olympus</h1>
+    <p class="muted">Enter the passphrase to view the dashboard.</p>
+    <label for="pass" class="sr">Passphrase</label>
+    <input id="pass" type="password" placeholder="Passphrase" autocomplete="current-password">
+    <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+    <button type="submit" class="btn primary">Unlock</button>
+    <p id="gate-err" class="err" role="alert" hidden>Passphrase required.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="top-row">
+      <div class="pills" id="pills"></div>
+      <span id="fixture" class="badge fixture" hidden>FIXTURE</span>
+      <span class="grow"></span>
+      <span id="upd" class="upd" aria-live="off" title="Data age">–</span>
+      <button id="refresh" class="icon" aria-label="Refresh now" title="Refresh"><span class="spin-i">⟳</span></button>
+      <div class="menu-wrap">
+        <button id="menu-btn" class="icon" aria-label="Menu" aria-controls="menu" aria-expanded="false">⋯</button>
+        <div id="menu" class="menu" hidden>
+          <div class="seg" role="group" aria-label="Theme">
+            <button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Dark</button>
+          </div>
+          <button id="lock" class="menu-item">Lock</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <main id="main"></main>
+  <nav id="tabs" class="tabs" aria-label="Sections"></nav>
+</div>
+<script src="app.js?v=7e1f705f2a"></script>
+</body>
+</html>
